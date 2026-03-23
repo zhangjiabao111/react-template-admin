@@ -1,21 +1,35 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { persist, createJSONStorage } from "zustand/middleware";
 
-type Info = Record<string, any> | null;
+export interface UserInfo {
+  username?: string;
+  mobile?: string;
+  [key: string]: any;
+}
 
-interface LoginState {
-  userInfo: Info;
-  setUserInfo: (info: Info) => void;
+export interface LoginState {
+  userInfo: UserInfo | null;
+  setUserInfo: (info: UserInfo | null) => void;
+  logout: () => void;
+  _hasHydrated: boolean;
+  setHasHydrated: (state: boolean) => void;
 }
 
 const useLoginStore = create<LoginState>()(
   persist(
     (set) => ({
       userInfo: null,
-      setUserInfo: (info) => set(() => ({ userInfo: info })),
+      setUserInfo: (info) => set({ userInfo: info }),
+      logout: () => set({ userInfo: null }),
+      _hasHydrated: false,
+      setHasHydrated: (state) => set({ _hasHydrated: state }),
     }),
     {
-      name: "userInfo",
+      name: "user-info",
+      storage: createJSONStorage(() => localStorage),
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true);
+      },
     }
   )
 );

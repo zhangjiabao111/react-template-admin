@@ -1,3 +1,9 @@
+/* 防止页面闪烁的基础样式 */
+html {
+  /* 防止内容加载时的布局偏移 */
+  overflow-y: scroll;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -5,8 +11,34 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* 防止字体加载时的闪烁 */
+  font-display: swap;
 }
 
+/* 应用加载时的样式 */
+.app-loading {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f0f2f5;
+  /* 使用硬件加速防止闪烁 */
+  transform: translateZ(0);
+  will-change: opacity;
+  animation: fadeIn 0.2s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 滚动条样式 */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -37,4 +69,15 @@ code {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+/* Ant Design 组件加载优化 */
+.ant-layout {
+  /* 防止布局计算时的闪烁 */
+  transform: translateZ(0);
+}
+
+.ant-menu {
+  /* 防止菜单展开时的闪烁 */
+  transform: translateZ(0);
 }

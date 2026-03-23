@@ -1,8 +1,8 @@
-import React, { lazy } from "react";
+import React, { lazy, ReactElement } from "react";
 import ErrorPage from "@components/ErrorPage";
 import LoginPage from "../layout/components/Login";
 import App, { authLoader } from "../App";
-import { createBrowserRouter, Navigate } from "react-router-dom";
+import { createBrowserRouter, Navigate, RouteObject } from "react-router-dom";
 import {
   DashboardOutlined,
   EditOutlined,
@@ -20,7 +20,13 @@ const AccountSettings = lazy(
 );
 const DetailPage = lazy(() => import("../pages/DetailPage"));
 
-const routes = [
+export interface CustomRouteObject extends RouteObject {
+  title?: string;
+  icon?: ReactElement;
+  children?: CustomRouteObject[];
+}
+
+export const routes: CustomRouteObject[] = [
   {
     path: "/",
     element: <App />,
@@ -72,7 +78,7 @@ const routes = [
           },
           {
             path: "*",
-            element: <Navigate to="/" replace={true} />,
+            element: <Navigate to="/" replace />,
           },
         ],
       },
@@ -83,7 +89,5 @@ const routes = [
     element: <LoginPage />,
   },
 ];
-
-export { routes };
 
 export default createBrowserRouter(routes);
