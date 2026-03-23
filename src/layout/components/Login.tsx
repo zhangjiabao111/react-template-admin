@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import {
   AlipayOutlined,
   LockOutlined,
@@ -15,45 +15,88 @@ import {
   ProFormText,
 } from "@ant-design/pro-components";
 import { Button, Divider, message, Space, Tabs } from "antd";
-import type { CSSProperties } from "react";
 import { useLoginStore } from "@stores/index";
+import { delay } from "@utils/func";
 
 type LoginType = "phone" | "account";
 
-const iconStyles: CSSProperties = {
+const ICON_STYLE: React.CSSProperties = {
   color: "rgba(0, 0, 0, 0.2)",
-  fontSize: "18px",
+  fontSize: 18,
   verticalAlign: "middle",
   cursor: "pointer",
 };
 
-function delay(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
+const SOCIAL_ICONS = [
+  { icon: AlipayOutlined, color: "#1677FF" },
+  { icon: TaobaoOutlined, color: "#FF6A10" },
+  { icon: WeiboOutlined, color: "#333333" },
+];
 
-const Login = () => {
+const Login: React.FC = () => {
   const [loginType, setLoginType] = useState<LoginType>("account");
   const { setUserInfo } = useLoginStore();
   const navigate = useNavigate();
-  const onFinish = (values: any) => {
-    return delay(1000).then(() => {
+
+  const handleFinish = useCallback(
+    async (values: Record<string, any>) => {
+      await delay(1000);
       message.success("登录成功🎉🎉🎉");
       setUserInfo(values);
       navigate("/", { replace: true });
-    });
-  };
+    },
+    [setUserInfo, navigate]
+  );
+
+  const accountFields = (
+    <>
+      <ProFormText
+        name="username"
+        fieldProps={{ size: "large", prefix: <UserOutlined /> }}
+        placeholder="用户名: admin or user"
+        rules={[{ required: true, message: "请输入用户名!" }]}
+      />
+      <ProFormText.Password
+        name="password"
+        fieldProps={{ size: "large", prefix: <LockOutlined /> }}
+        placeholder="密码: 123456"
+        rules={[{ required: true, message: "请输入密码！" }]}
+      />
+    </>
+  );
+
+  const phoneFields = (
+    <>
+      <ProFormText
+        name="mobile"
+        fieldProps={{ size: "large", prefix: <MobileOutlined /> }}
+        placeholder="手机号"
+        rules={[
+          { required: true, message: "请输入手机号！" },
+          { pattern: /^1\d{10}$/, message: "手机号格式错误！" },
+        ]}
+      />
+      <ProFormCaptcha
+        name="captcha"
+        fieldProps={{ size: "large", prefix: <LockOutlined /> }}
+        captchaProps={{ size: "large" }}
+        placeholder="请输入验证码"
+        captchaTextRender={(timing, count) =>
+          timing ? `${count} 获取验证码` : "获取验证码"
+        }
+        rules={[{ required: true, message: "请输入验证码！" }]}
+        onGetCaptcha={() => message.success("获取验证码成功！验证码为：1234")}
+      />
+    </>
+  );
+
   return (
-    <div
-      style={{
-        backgroundColor: "white",
-        height: "100vh",
-      }}
-    >
+    <div style={{ backgroundColor: "white", height: "100vh" }}>
       <LoginFormPage
         backgroundImageUrl="https://gw.alipayobjects.com/zos/rmsportal/FfdJeJRQWjEeGTpqgBKj.png"
-        onFinish={onFinish as any}
+        onFinish={handleFinish}
         title="react-template-admin"
-        subTitle="一个轻量级react后台管理系统"
+        subTitle="一个轻量级 React 后台管理系统"
         activityConfig={{
           style: {
             boxShadow: "0px 0px 8px rgba(0, 0, 0, 0.2)",
@@ -94,48 +137,22 @@ const Login = () => {
               </span>
             </Divider>
             <Space align="center" size={24}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  flexDirection: "column",
-                  height: 40,
-                  width: 40,
-                  border: "1px solid #D4D8DD",
-                  borderRadius: "50%",
-                }}
-              >
-                <AlipayOutlined style={{ ...iconStyles, color: "#1677FF" }} />
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  flexDirection: "column",
-                  height: 40,
-                  width: 40,
-                  border: "1px solid #D4D8DD",
-                  borderRadius: "50%",
-                }}
-              >
-                <TaobaoOutlined style={{ ...iconStyles, color: "#FF6A10" }} />
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  flexDirection: "column",
-                  height: 40,
-                  width: 40,
-                  border: "1px solid #D4D8DD",
-                  borderRadius: "50%",
-                }}
-              >
-                <WeiboOutlined style={{ ...iconStyles, color: "#333333" }} />
-              </div>
+              {SOCIAL_ICONS.map(({ icon: Icon, color }, index) => (
+                <div
+                  key={index}
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    height: 40,
+                    width: 40,
+                    border: "1px solid #D4D8DD",
+                    borderRadius: "50%",
+                  }}
+                >
+                  <Icon style={{ ...ICON_STYLE, color }} />
+                </div>
+              ))}
             </Space>
           </div>
         }
@@ -143,106 +160,17 @@ const Login = () => {
         <Tabs
           centered
           activeKey={loginType}
-          onChange={(activeKey) => setLoginType(activeKey as LoginType)}
+          onChange={(key) => setLoginType(key as LoginType)}
         >
-          <Tabs.TabPane key={"account"} tab={"账号密码登录"} />
-          <Tabs.TabPane key={"phone"} tab={"手机号登录"} />
+          <Tabs.TabPane key="account" tab="账号密码登录" />
+          <Tabs.TabPane key="phone" tab="手机号登录" />
         </Tabs>
-        {loginType === "account" && (
-          <>
-            <ProFormText
-              name="username"
-              fieldProps={{
-                size: "large",
-                prefix: <UserOutlined className={"prefixIcon"} />,
-              }}
-              placeholder={"用户名: admin or user"}
-              rules={[
-                {
-                  required: true,
-                  message: "请输入用户名!",
-                },
-              ]}
-            />
-            <ProFormText.Password
-              name="password"
-              fieldProps={{
-                size: "large",
-                prefix: <LockOutlined className={"prefixIcon"} />,
-              }}
-              placeholder={"密码: 123456"}
-              rules={[
-                {
-                  required: true,
-                  message: "请输入密码！",
-                },
-              ]}
-            />
-          </>
-        )}
-        {loginType === "phone" && (
-          <>
-            <ProFormText
-              fieldProps={{
-                size: "large",
-                prefix: <MobileOutlined className={"prefixIcon"} />,
-              }}
-              name="mobile"
-              placeholder={"手机号"}
-              rules={[
-                {
-                  required: true,
-                  message: "请输入手机号！",
-                },
-                {
-                  pattern: /^1\d{10}$/,
-                  message: "手机号格式错误！",
-                },
-              ]}
-            />
-            <ProFormCaptcha
-              fieldProps={{
-                size: "large",
-                prefix: <LockOutlined className={"prefixIcon"} />,
-              }}
-              captchaProps={{
-                size: "large",
-              }}
-              placeholder={"请输入验证码"}
-              captchaTextRender={(timing, count) => {
-                if (timing) {
-                  return `${count} ${"获取验证码"}`;
-                }
-                return "获取验证码";
-              }}
-              name="captcha"
-              rules={[
-                {
-                  required: true,
-                  message: "请输入验证码！",
-                },
-              ]}
-              onGetCaptcha={async () => {
-                message.success("获取验证码成功！验证码为：1234");
-              }}
-            />
-          </>
-        )}
-        <div
-          style={{
-            marginBlockEnd: 24,
-          }}
-        >
+        {loginType === "account" ? accountFields : phoneFields}
+        <div style={{ marginBlockEnd: 24 }}>
           <ProFormCheckbox noStyle name="autoLogin">
             自动登录
           </ProFormCheckbox>
-          <a
-            style={{
-              float: "right",
-            }}
-          >
-            忘记密码
-          </a>
+          <a style={{ float: "right" }}>忘记密码</a>
         </div>
       </LoginFormPage>
     </div>
