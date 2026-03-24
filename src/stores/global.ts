@@ -1,28 +1,5 @@
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
-
-interface GlobalState {
-  primaryColor: string;
-  setColor: (color: string) => void;
-}
-
-//partialize 过滤属性，存储哪些字段到localStorage
-const useGlobalStore = create<GlobalState>()(
-  persist(
-    (set) => ({
-      primaryColor: "#247fff",
-      setColor: (color) => set(() => ({ primaryColor: color })),
-    }),
-    {
-      name: "primaryColor",
-      partialize: (state) =>
-        Object.fromEntries(
-          Object.entries(state).filter(([key]) =>
-            ["primaryColor"].includes(key)
-          )
-        ),
-    }
-  )
-);
+// 已迁移至 @stores/index
+// 请使用 import { useGlobalStore } from '@stores/index' 替代
+import { useGlobalStore } from "./index";
 
 export default useGlobalStore;

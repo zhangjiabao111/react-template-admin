@@ -6,10 +6,10 @@ import { debounce } from "@utils/func";
 import styles from "../index.module.scss";
 
 const RightContent: React.FC = () => {
-  const { setUserInfo } = useLoginStore();
+  const { logout } = useLoginStore();
   const { setColor, primaryColor } = useGlobalStore();
   const logoutHandle = () => {
-    setUserInfo(null);
+    logout();
   };
   const items: MenuProps["items"] = [
     {
