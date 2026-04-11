@@ -1,3 +1,9 @@
-module.exports = {
+export default {
+  semi: false,
+  singleQuote: true,
   tabWidth: 2,
-};
+  trailingComma: 'all',
+  printWidth: 100,
+  vueIndentScriptAndStyle: true,
+  endOfLine: 'auto',
+}

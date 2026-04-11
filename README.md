@@ -1,102 +1,93 @@
-<p align="center">
-   <a>
-      <img src="./logo.png"/>
-   </a>
-</p>
-<!-- href="https://nlrx-wjc.github.io/react-antd-admin-template/" target="_blank" -->
+# Vue Template Admin
 
-一个轻量级 React18 后端管理模板，旨在快速搭建后端管理系统包含基础功能不做过渡封装，快速扩展
+一个轻量级 Vue3 后端管理模板，旨在快速搭建后端管理系统，包含基础功能不做过度封装，快速扩展。
 
-技术栈：
+## 技术栈
 
-- react18
-- react-router6
-- zustand4
-- vite4
-- axios
-- fakerjs、
-- dayjs
-  ......
+- **框架**: Vue 3.4 + TypeScript 5.4
+- **构建工具**: Vite 5
+- **UI 组件库**: Element Plus 2.6
+- **状态管理**: Pinia 2.1
+- **路由**: Vue Router 4.3
+- **HTTP 客户端**: Axios
+- **工具库**: VueUse、Lodash-ES
+- **国际化**: Vue I18n
+- **测试**: Vitest + Vue Test Utils
 
-支持的功能：
+## 目录结构
 
-- [x] 登录/退出登录
-- [x] 数据持久化存储
-- [x] 路由鉴权
-- [x] 动态主题
-- [x] 错误处理
-- [x] axios 封装
+```
+src/
+├── @types/          # 全局类型定义
+├── assets/          # 静态资源
+├── components/      # 全局组件
+├── composables/     # 组合式函数
+├── config/          # 路由/权限配置
+├── layouts/         # 布局组件
+├── pages/           # 业务页面
+├── services/        # API 服务层
+├── store/           # Pinia 状态
+├── styles/          # 全局样式
+└── utils/           # 工具函数
+```
 
-# 目录结构
+## 功能特性
+
+### 用户认证
+
+- Pinia 管理用户状态，持久化存储 Token
+- 路由守卫实现权限跳转
+- 支持账号密码和手机号登录
+
+### 权限控制
+
+- 简单角色权限控制
+- 自定义指令 `v-permission` 控制按钮级权限
+
+### 数据交互
+
+- Axios 封装统一拦截请求/响应
+- 表格数据支持分页、搜索、排序
+
+### 布局
+
+- 响应式侧边栏布局
+- 可折叠菜单
+- 主题色切换
+
+## 快速开始
 
 ```bash
-├─ public                     # 静态资源
-│   ├─ favicon.ico            # favicon图标
-├─ src                        # 项目源代码
-│   ├─ components             # 全局公用组件
-│   ├─ layout                 # 布局组件
-│   ├─ config                 # 全局配置
-│   │   └─ router.tsx         # 路由配置
-│   ├─ services               # api接口
-│   ├─ stores                 # 全局 store管理
-│   ├─ utils                  # 全局公用方法
-│   ├─ pages                  # pages 所有页面
-│   ├─ App.tsx                # 入口页面
-│   ├─ global.d.ts            # 全局声明文件
-│   ├─ index.css              # 全局样式文件
-│   └─index.tsx               # 源码入口
-└── .commitlintrc.js          # 自定义commitlint
-└── .cz-config.js             # 自定义commitlint
-└── .eslintignore             # eslint忽略文件
-└── .eslintrc.js              # eslint配置
-└── .prettierrc.js            # prettier配置
-└── vite.config.js            # vite打包配置
-└── index.html                # html模板
-└── package.json              # package.json
-```
-
-# 安装及使用
-
-```shell
-# 克隆项目
-git clone https://github.com/panyushan-jade/react-template-admin.git
-
-# 进入项目目录
-cd react-template-admin
-
 # 安装依赖
-pnmp install(推荐使用pnpm)
+npm install
 
-# 启动
-pnmp start
+# 启动开发服务器
+npm run dev
 
-# 构建
-pnmp build
+# 构建生产版本
+npm run build
 
-# 预览
-pnmp preview
+# 预览生产构建
+npm run preview
 
+# 运行测试
+npm run test
+
+# 代码检查
+npm run lint
 ```
 
-# 运行效果
+## 测试账号
 
-<p align="center">
-   <img src="./preview.gif"/>
-</p>
+- 管理员: admin / 123456
+- 普通用户: user / 123456
 
-# git 提交
+## 浏览器支持
 
-```shell
-# 添加到暂存区
-git add -A
+| Chrome | Firefox | Safari | Edge   |
+| ------ | ------- | ------ | ------ |
+| last 2 | last 2  | last 2 | last 2 |
 
-# 提交代码
-pnpm cz
-按照提示下一步就行，.cz-config.js可以修改提示相关配置
+## License
 
-```
-
-## 最后
-
-你觉得有不错的想法及更好的实现可以提 pr，大家一起学习进步~</br>
-如果你觉得这个项目还不错，点个 star ⭐️ 支持一下 thanks~
+[MIT](LICENSE)
