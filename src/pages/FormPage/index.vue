@@ -11,9 +11,15 @@
         :rules="formRules"
         label-width="140px"
         class="register-form"
+        autocomplete="off"
       >
         <el-form-item label="E-mail" prop="email">
-          <el-input v-model="formData.email" placeholder="请输入邮箱地址" />
+          <el-input
+            v-model="formData.email"
+            placeholder="请输入邮箱地址"
+            autocomplete="off"
+            name="new-email"
+          />
         </el-form-item>
 
         <el-form-item label="Password" prop="password">
@@ -22,6 +28,8 @@
             type="password"
             placeholder="请输入密码"
             show-password
+            autocomplete="new-password"
+            name="new-password"
           />
         </el-form-item>
 
@@ -31,11 +39,18 @@
             type="password"
             placeholder="请再次输入密码"
             show-password
+            autocomplete="new-password"
+            name="new-confirm-password"
           />
         </el-form-item>
 
         <el-form-item label="Nickname" prop="nickname">
-          <el-input v-model="formData.nickname" placeholder="请输入昵称" />
+          <el-input
+            v-model="formData.nickname"
+            placeholder="请输入昵称"
+            autocomplete="off"
+            name="new-nickname"
+          />
           <template #label>
             <span>
               Nickname
@@ -58,7 +73,12 @@
         </el-form-item>
 
         <el-form-item label="Phone Number" prop="phone">
-          <el-input v-model="formData.phone" placeholder="请输入手机号">
+          <el-input
+            v-model="formData.phone"
+            placeholder="请输入手机号"
+            autocomplete="off"
+            name="new-phone"
+          >
             <template #prepend>
               <el-select v-model="formData.prefix" style="width: 100px">
                 <el-option label="+86" value="86" />
@@ -103,6 +123,7 @@
             show-word-limit
             placeholder="请输入简介"
             :rows="3"
+            autocomplete="off"
           />
         </el-form-item>
 
@@ -126,7 +147,12 @@
           <el-row :gutter="8">
             <el-col :span="12">
               <el-form-item prop="captcha">
-                <el-input v-model="formData.captcha" placeholder="请输入验证码" />
+                <el-input
+                  v-model="formData.captcha"
+                  placeholder="请输入验证码"
+                  autocomplete="off"
+                  name="new-captcha"
+                />
               </el-form-item>
             </el-col>
             <el-col :span="12">
