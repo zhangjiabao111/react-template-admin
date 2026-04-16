@@ -1,28 +1,22 @@
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { defineStore } from "pinia";
 
 interface GlobalState {
   primaryColor: string;
-  setColor: (color: string) => void;
 }
 
-//partialize 过滤属性，存储哪些字段到localStorage
-const useGlobalStore = create<GlobalState>()(
-  persist(
-    (set) => ({
-      primaryColor: "#247fff",
-      setColor: (color) => set(() => ({ primaryColor: color })),
-    }),
-    {
-      name: "primaryColor",
-      partialize: (state) =>
-        Object.fromEntries(
-          Object.entries(state).filter(([key]) =>
-            ["primaryColor"].includes(key)
-          )
-        ),
-    }
-  )
-);
+export const useGlobalStore = defineStore("global", {
+  state: (): GlobalState => ({
+    primaryColor: "#247fff",
+  }),
 
-export default useGlobalStore;
+  actions: {
+    setColor(color: string) {
+      this.primaryColor = color;
+    },
+  },
+
+  persist: {
+    key: "primaryColor",
+    paths: ["primaryColor"],
+  },
+});
