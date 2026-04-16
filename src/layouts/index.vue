@@ -10,9 +10,9 @@
         :default-openeds="defaultOpenKeys"
         :collapse="collapsed"
         :collapse-transition="false"
-        background-color="#304156"
-        text-color="#bfcbd9"
-        active-text-color="#409EFF"
+        background-color="#001529"
+        text-color="#ffffffbf"
+        active-text-color="#ffffff"
         router
       >
         <template v-for="item in menuList" :key="item.path">
@@ -58,20 +58,7 @@
           background: #f0f2f5;
         "
       >
-        <router-view v-slot="{ Component }">
-          <suspense>
-            <template #default>
-              <component :is="Component" />
-            </template>
-            <template #fallback>
-              <div class="content_spin">
-                <el-icon class="is-loading" size="32">
-                  <Loading />
-                </el-icon>
-              </div>
-            </template>
-          </suspense>
-        </router-view>
+        <router-view />
       </el-main>
       <el-footer style="text-align: center; background: #fff">
         vue3-template-admin ©2024 Created by Jade
@@ -86,7 +73,6 @@ import { useRoute } from "vue-router";
 import type { RouteRecordRaw } from "vue-router";
 import { menuRoutes } from "@routers/index";
 import HeaderComp from "./components/Header.vue";
-import { Loading } from "@element-plus/icons-vue";
 
 const route = useRoute();
 const collapsed = ref(false);
@@ -112,5 +98,13 @@ const menuList = computed<RouteRecordRaw[]>(() => {
 
 :deep(.el-menu) {
   border-right: none;
+}
+
+:deep(.el-menu-item.is-active) {
+  background-color: #1890ff !important;
+}
+
+:deep(.el-sub-menu.is-active > .el-sub-menu__title) {
+  background-color: rgba(24, 144, 255, 0.2) !important;
 }
 </style>
