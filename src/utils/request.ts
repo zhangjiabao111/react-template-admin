@@ -1,5 +1,6 @@
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios";
-import { message } from "antd";
+import { ElMessage } from "element-plus";
+
 interface IRequestOptions {
   url: string;
   method: AxiosRequestConfig["method"];
@@ -7,13 +8,16 @@ interface IRequestOptions {
   params?: AxiosRequestConfig["params"];
   headers?: AxiosRequestConfig["headers"];
 }
+
 interface IResponse<T = any> {
   code: number;
   message: string;
   data: T;
 }
+
 class HttpClient {
   private readonly instance: AxiosInstance;
+
   constructor(baseURL?: string) {
     this.instance = axios.create({ baseURL });
     this.instance.interceptors.response.use(
@@ -21,13 +25,16 @@ class HttpClient {
       this.handleErrorResponse
     );
   }
+
   private handleSuccessResponse(response: AxiosResponse): AxiosResponse {
     return response;
   }
+
   private handleErrorResponse(error: any): Promise<never> {
-    message.error(error.message || "请求失败");
+    ElMessage.error(error.message || "请求失败");
     return Promise.reject(error);
   }
+
   public async request<T = any>({
     url,
     method,
