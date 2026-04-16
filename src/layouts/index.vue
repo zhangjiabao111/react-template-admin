@@ -2,7 +2,7 @@
   <el-container style="min-height: 100vh">
     <el-aside
       :width="collapsed ? '64px' : '200px'"
-      style="overflow: auto; height: 100vh; transition: width 0.3s"
+      style="overflow: auto; height: 100vh; transition: width 0.3s; background-color: #1f2937"
     >
       <div class="logo" />
       <el-menu
@@ -10,8 +10,8 @@
         :default-openeds="defaultOpenKeys"
         :collapse="collapsed"
         :collapse-transition="false"
-        background-color="#001529"
-        text-color="#ffffffbf"
+        background-color="#1f2937"
+        text-color="#9ca3af"
         active-text-color="#ffffff"
         router
       >
@@ -101,10 +101,10 @@ const menuList = computed<RouteRecordRaw[]>(() => {
 }
 
 :deep(.el-menu-item.is-active) {
-  background-color: #1890ff !important;
+  background-color: #3b82f6 !important;
 }
 
 :deep(.el-sub-menu.is-active > .el-sub-menu__title) {
-  background-color: rgba(24, 144, 255, 0.2) !important;
+  background-color: rgba(59, 130, 246, 0.2) !important;
 }
 </style>
