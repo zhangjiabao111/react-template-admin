@@ -1,21 +1,16 @@
-declare module "*.less" {
-  const style: any;
-  export default style;
-}
-declare module "*.scss" {
-  const style: any;
-  export default style;
+/// <reference types="vite/client" />
+
+declare module "*.vue" {
+  import type { DefineComponent } from "vue";
+  const component: DefineComponent<{}, {}, any>;
+  export default component;
 }
 
-declare module "*.css";
-declare module "*.less";
-declare module "*.sass";
-declare module "*.svg";
-declare module "*.webp";
-declare module "*.png";
-declare module "*.jpg";
-declare module "*.jpeg";
-declare module "*.gif";
-declare module "*.bmp";
-declare module "*.tiff";
-declare module "faker";
+interface ImportMetaEnv {
+  readonly VITE_APP_TITLE: string;
+  readonly VITE_API_BASE_URL: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}
